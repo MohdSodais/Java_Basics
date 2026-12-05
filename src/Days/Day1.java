@@ -5,7 +5,7 @@ package Days;
 
 public class Day1 {
     public static void main(String[] args) {
-       //Integers --> byte, short, int, long
+        //Integers --> byte, short, int, long
         byte b = 5;  // decimal
         //byte b = 0b0100;  // binary value of 4. add prefix 0b to use this
         //byte b = 05;  octal representation (0-7) add a prefix 0
