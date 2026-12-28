@@ -25,9 +25,7 @@ public class Day4 {
         if (i % 2 ==0)
             System.out.println("i is even\n");
          else
-            System.out.println("I is odd\n");
-
-    //-------------------------------------------------------//
+            System.out.println("I is odd\n");   //-------------------------------------------------------//
         //----- if-else-if ladder
          int age = 55;
 
@@ -49,7 +47,12 @@ public class Day4 {
 
 //---------------------switch statements--------------------------//
 
-
+        int choice = 2;
+        switch (choice) {
+            case 1: System.out.println("Start"); break;
+            case 2: System.out.println("Pause"); break;
+            default: System.out.println("Stop");
+        }
 
     }
 }
