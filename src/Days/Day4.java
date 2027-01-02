@@ -89,7 +89,61 @@ public class Day4 {
                         System.out.println("Invalid day");
                         break;
                 }
-            }
+
+  //-------------------------Basic conditional statements------------------------------------------------/
+
+
+        double grossIncome = 1_450_000.0;
+        String regime = "NEW"; // "NEW" or "OLD"
+        double deductions = 120_000.0; // Used only in OLD regime
+
+        // 1. Validate inputs
+        if (grossIncome < 0) {
+            System.out.println("Invalid gross income.");
+            return;
         }
+
+        // 2. Compute taxable income using conditional rules
+        double taxableIncome;
+        switch (regime.toUpperCase()) {
+            case "NEW":
+                double newStandardDeduction = 75_000.0;
+                taxableIncome = Math.max(0.0, grossIncome - newStandardDeduction);
+                break;
+            case "OLD":
+                double cappedDeductions = Math.min(deductions, 150_000.0);
+                taxableIncome = Math.max(0.0, grossIncome - cappedDeductions);
+                break;
+            default:
+                System.out.println("Unknown regime: " + regime);
+                return;
+        }
+
+        // 3. Progressive slab tax with if-else if
+        double tax;
+        if (taxableIncome <= 300_000) {
+            tax = 0.0;
+        } else if (taxableIncome <= 700_000) {
+            tax = (taxableIncome - 300_000) * 0.05;
+        } else if (taxableIncome <= 1_200_000) {
+            tax = 20_000 + (taxableIncome - 700_000) * 0.10;
+        } else {
+            tax = 70_000 + (taxableIncome - 1_200_000) * 0.20;
+        }
+
+        // 4. Conditional rebate & surcharge (ternary for a simple flag)
+        if (taxableIncome <= 700_000) {
+            tax = 0.0; // Full rebate threshold
+        } else if (taxableIncome > 1_000_000) {
+            double surchargeRate = (taxableIncome > 2_000_000) ? 0.15 : 0.10;
+            tax += tax * surchargeRate;
+        }
+
+        String surchargeNote = (taxableIncome > 1_000_000) ? "Applied" : "None";
+        System.out.printf("Regime:          %s%n", regime.toUpperCase());
+        System.out.printf("Taxable Income:  %.2f%n", taxableIncome);
+        System.out.printf("Estimated Tax:   %.2f%n", tax);
+        System.out.printf("Surcharge:       %s%n", surchargeNote);
     }
 }
+
